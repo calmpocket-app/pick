@@ -7,7 +7,7 @@
 'use strict';
 
 /* Bump this version whenever index.html (or any cached file) changes. */
-const CACHE = 'calmpocket-pick-v1-1';
+const CACHE = 'calmpocket-pick-v1-2';
 
 const ASSETS = [
   './',

@@ -360,6 +360,7 @@ button:focus:not(:focus-visible){ outline: none; }
   margin: 7px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
 }
 .pc-meta{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 11px 0 0; }
+.pc-fit{ margin: 7px 0 0; font-size: 12px; font-weight: 650; line-height: 1.4; color: var(--ink-2); }
 .meta-pill{
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 999px; background: var(--surface-2);
@@ -842,7 +843,8 @@ button:focus:not(:focus-visible){ outline: none; }
         </div>
         <div class="q">
           <p class="q-label" id="qTime">How much time?</p>
-          <div class="seg3" id="timeSeg" role="radiogroup" aria-labelledby="qTime">
+          <p class="sr-only" id="timeHint">Choose the most time you have. Pick looks for something that takes exactly that long, or a shorter one that fits within it.</p>
+          <div class="seg3" id="timeSeg" role="radiogroup" aria-labelledby="qTime" aria-describedby="timeHint">
             <button type="button" role="radio" aria-checked="false" data-act="set-minutes" data-minutes="2">2 min<small>a sip</small></button>
             <button type="button" role="radio" aria-checked="false" data-act="set-minutes" data-minutes="5">5 min<small>a stretch</small></button>
             <button type="button" role="radio" aria-checked="false" data-act="set-minutes" data-minutes="15">15 min<small>a slice</small></button>
@@ -1035,7 +1037,7 @@ button:focus:not(:focus-visible){ outline: none; }
 
     <section class="d-sec" aria-labelledby="dSample">
       <h3 id="dSample">Sample menu</h3>
-      <p class="d-help">The 24 starter activities, and a few example entries in What Helped so the recap has something to show.</p>
+      <p class="d-help">The 54 starter activities (6 for every energy and time), and a few example entries in What Helped so the recap has something to show.</p>
       <button type="button" class="btn soft sm" data-act="load-sample" id="loadSampleBtn">Reload sample menu</button>
       <div class="inline-confirm" id="sampleConfirm" hidden>
         <p>Replace your current menu and log with the sample set?</p>
@@ -1049,7 +1051,7 @@ button:focus:not(:focus-visible){ outline: none; }
     <section class="d-sec" aria-labelledby="dAbout">
       <h3 id="dAbout">About</h3>
       <p class="d-help">CalmPocket · Pick is a self-care menu of small, feel-good activities, inspired by the “dopamine menu” idea. It is an organization and self-care tool — not a medical or mental-health service, and not a substitute for care from a professional.</p>
-      <p class="d-help note">Everything works offline. No ads, no accounts, no analytics, nothing sent anywhere. Version 1.0</p>
+      <p class="d-help note">Everything works offline. No ads, no accounts, no analytics, nothing sent anywhere. Version 1.1</p>
     </section>
 
     <p class="drawer-foot">CalmPocket · Pick<br>Made for low-energy days and easily-overwhelmed brains.</p>
@@ -1110,8 +1112,43 @@ var SAMPLE_ITEMS = [
   { t: 'Make a five-song playlist for later', n: 'For a walk, a shower, a mood.', c: 'make', e: 'high', m: 5 },
   { t: 'Dance to three songs in your room', n: 'Door closed, curtains open.', c: 'move', e: 'high', m: 15 },
   { t: 'Cook or assemble one easy thing for later', n: 'Enough for today is enough.', c: 'make', e: 'high', m: 15 },
-  { t: 'Sit somewhere new with a drink — a bench, a café corner', n: 'Different room, different view.', c: 'comfort', e: 'high', m: 15 }
+  { t: 'Sit somewhere new with a drink — a bench, a café corner', n: 'Different room, different view.', c: 'comfort', e: 'high', m: 15 },
+  /* v1.1 — 30 more, so every energy × time cell has 6 picks (54 total) */
+  { t: 'Look out of the nearest window and find three colours', n: 'Just three. No need to move.', c: 'quick', e: 'low', m: 2 },
+  { t: 'Write one word for how today feels', n: 'No explanation needed.', c: 'make', e: 'low', m: 2 },
+  { t: 'Turn off the big light and let your eyes rest', n: 'Dim room, two quiet minutes.', c: 'comfort', e: 'low', m: 2 },
+  { t: 'Look at something green for a minute', n: 'A plant, a tree, a view out of the window.', c: 'quick', e: 'low', m: 5 },
+  { t: 'Water one plant — or just check on it', n: 'One plant is plenty.', c: 'make', e: 'low', m: 5 },
+  { t: 'Sit on the floor and lean back against the wall', n: 'Let the wall hold you up.', c: 'comfort', e: 'low', m: 5 },
+  { t: 'Walk to a nearby bench and sit for a while', n: 'The walk is short; the sitting is the point.', c: 'move', e: 'low', m: 15 },
+  { t: 'Sway gently to one slow song', n: 'Hold a chair if you like. Slow is the pace.', c: 'move', e: 'low', m: 15 },
+  { t: 'Fold one blanket or sort one small pile', n: 'One pile, then stop.', c: 'make', e: 'low', m: 15 },
+  { t: 'Put on something calm to listen to, eyes closed', n: 'A show, a story, a radio voice — anything soft.', c: 'comfort', e: 'low', m: 15 },
+  { t: 'Open the curtain and let some light in', n: 'One window is enough.', c: 'quick', e: 'okay', m: 2 },
+  { t: 'Stand up and touch your toes once', n: 'Bend as far as is comfy.', c: 'move', e: 'okay', m: 2 },
+  { t: 'Put on a warm sweater or hoodie and settle in', n: 'Warm, soft, done.', c: 'comfort', e: 'okay', m: 2 },
+  { t: 'Play one song you can sing along to', n: 'Singing is optional. Mouthing the words counts.', c: 'quick', e: 'okay', m: 5 },
+  { t: 'Stand up and give your arms and legs a good shake', n: 'Ten seconds of silliness, then stop.', c: 'quick', e: 'okay', m: 5 },
+  { t: 'Do a slow lap of your home or garden', n: 'Kitchen, hall, back room, done.', c: 'move', e: 'okay', m: 5 },
+  { t: 'Write a short list of three small things for today', n: 'Three is the limit. One is fine too.', c: 'make', e: 'okay', m: 5 },
+  { t: 'Walk out to buy one small thing you need', n: 'One item. Or just walk there.', c: 'move', e: 'okay', m: 15 },
+  { t: 'Sort one drawer or one shelf and enjoy the space', n: 'One shelf. Look at it after.', c: 'make', e: 'okay', m: 15 },
+  { t: 'Close the door, sit down, and do nothing for fifteen minutes', n: 'Nothing. That is the whole plan.', c: 'comfort', e: 'okay', m: 15 },
+  { t: 'Jog on the spot for thirty seconds', n: 'Thirty seconds, then stop.', c: 'quick', e: 'high', m: 2 },
+  { t: 'Hop on one foot for ten seconds, then the other', n: 'Silly on purpose.', c: 'quick', e: 'high', m: 2 },
+  { t: 'Do ten push-ups against the wall or kitchen counter', n: 'Wall push-ups count. Ten is plenty.', c: 'move', e: 'high', m: 2 },
+  { t: 'Put on an outfit you actually like, just for now', n: 'No occasion needed.', c: 'comfort', e: 'high', m: 2 },
+  { t: 'Take the stairs for one floor today', n: 'One flight is a win.', c: 'quick', e: 'high', m: 5 },
+  { t: 'Make something small — a doodle, a paper plane, a note', n: 'It does not have to be good.', c: 'make', e: 'high', m: 5 },
+  { t: 'Put on something soft and read a few pages of a book', n: 'A few pages is plenty.', c: 'comfort', e: 'high', m: 5 },
+  { t: 'Do a longer walk or bike ride with a fun destination', n: 'A shop, a park, a view — pick one.', c: 'move', e: 'high', m: 15 },
+  { t: 'Plan something small to look forward to this week', n: 'A film, a walk, a call — write it down.', c: 'make', e: 'high', m: 15 },
+  { t: 'Meet a friend for a quick coffee or a walk', n: 'Even a short one counts.', c: 'comfort', e: 'high', m: 15 }
 ];
+
+/* v1.1 sample-set metadata (for the safe merge of older saved menus) */
+var SAMPLE_VERSION = 2;
+var SAMPLE_V1_COUNT = 24;
 
 var SAMPLE_HISTORY = [
   { t: 'Three slow breaths, shoulders down', c: 'quick', e: 'low', m: 2, daysAgo: 1, hour: 9 },
@@ -1218,23 +1255,45 @@ var ICON = {
 /* ============================================================
    State
    ============================================================ */
+function sampleItem(it, i, base){
+  return {
+    id: uid() + 's' + i,
+    t: it.t,
+    n: it.n,
+    c: it.c,
+    e: it.e,
+    m: it.m,
+    helped: 0,
+    lastHelpedAt: 0,
+    skipCount: 0,
+    lastSkipAt: 0,
+    createdAt: (base || Date.now()) - (SAMPLE_ITEMS.length - i) * 60000,
+    sample: true
+  };
+}
 function sampleMenu(){
-  return SAMPLE_ITEMS.map(function(it, i){
-    return {
-      id: uid() + 's' + i,
-      t: it.t,
-      n: it.n,
-      c: it.c,
-      e: it.e,
-      m: it.m,
-      helped: 0,
-      lastHelpedAt: 0,
-      skipCount: 0,
-      lastSkipAt: 0,
-      createdAt: Date.now() - (SAMPLE_ITEMS.length - i) * 60000,
-      sample: true
-    };
-  });
+  var now = Date.now();
+  return SAMPLE_ITEMS.map(function(it, i){ return sampleItem(it, i, now); });
+}
+function normTitle(s){
+  return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+}
+/* v1.1: an older saved menu (v1.0/1.1 with the 24 starters) keeps every item,
+   its id, its helped/skip counts and its log — we only add the 30 new
+   samples that are not already there. Skipped entirely once the user has
+   cleared the samples, and never runs twice. */
+function migrateSamples(st){
+  if (!st || !st.samples) return st;
+  if ((st.sampleVersion || 1) >= SAMPLE_VERSION) return st;
+  var have = {};
+  st.menu.forEach(function(it){ have[normTitle(it.t)] = true; });
+  for (var i = SAMPLE_V1_COUNT; i < SAMPLE_ITEMS.length; i++) {
+    var it = SAMPLE_ITEMS[i];
+    if (have[normTitle(it.t)]) continue;
+    st.menu.push(sampleItem(it, i, Date.now()));
+  }
+  st.sampleVersion = SAMPLE_VERSION;
+  return st;
 }
 function sampleHistory(menu){
   var now = new Date();
@@ -1275,6 +1334,7 @@ function freshSampleState(){
     minutes: 5,
     mixItUp: true,
     samples: true,
+    sampleVersion: SAMPLE_VERSION,
     menu: menu,
     history: history,
     picks: [],
@@ -1289,6 +1349,7 @@ function emptyState(){
     minutes: 5,
     mixItUp: true,
     samples: false,
+    sampleVersion: SAMPLE_VERSION,
     menu: [],
     history: [],
     picks: [],
@@ -1354,6 +1415,7 @@ function sanitizeState(raw){
     minutes: sanitizeMinutes(raw.minutes),
     mixItUp: (raw.mixItUp === undefined) ? true : !!raw.mixItUp,
     samples: !!raw.samples,
+    sampleVersion: Math.max(1, Math.min(SAMPLE_VERSION, Math.round(num(raw.sampleVersion, 1)))),
     menu: sanitizeMenu(raw.menu),
     history: sanitizeHistory(raw.history),
     picks: sanitizePicks(raw.picks),
@@ -1369,7 +1431,7 @@ function loadState(){
   var parsed = null;
   try { parsed = JSON.parse(raw); } catch (e) {}
   if (!parsed || typeof parsed !== 'object') return freshSampleState();
-  var st = sanitizeState(parsed);
+  var st = migrateSamples(sanitizeState(parsed));
   if (st.current && !st.menu.some(function(it){ return it.id === st.current.id; })) st.current = null;
   return st;
 }
@@ -1442,21 +1504,36 @@ function currentItem(){
 function fitList(){
   var maxE = ENERGY[sanitizeEnergy(state.energy)];
   var maxM = sanitizeMinutes(state.minutes);
-  var exact = state.menu.filter(function(it){
-    return ENERGY[it.e] <= maxE && it.m <= maxM;
-  });
-  if (exact.length) return { list: exact, note: '' };
   var byEnergy = state.menu.filter(function(it){ return ENERGY[it.e] <= maxE; });
-  byEnergy.sort(function(a, b){ return a.m - b.m; });
-  if (byEnergy.length) return { list: byEnergy, note: 'time' };
+  /* v1.1: pick from activities that take exactly the time chosen first. */
+  var exactTime = byEnergy.filter(function(it){ return it.m === maxM; });
+  if (exactTime.length) return { list: exactTime, note: '', exact: true };
+  /* nothing of that length yet → shorter ones, closest length first */
+  var shorter = byEnergy.filter(function(it){ return it.m < maxM; });
+  if (shorter.length) {
+    shorter.sort(function(a, b){ return b.m - a.m; });
+    return { list: shorter, note: 'within', exact: false };
+  }
+  var longer = byEnergy.slice();
+  if (longer.length) {
+    longer.sort(function(a, b){ return a.m - b.m; });
+    return { list: longer, note: 'time', exact: false };
+  }
   var any = state.menu.slice();
   any.sort(function(a, b){ return Math.abs(ENERGY[a.e] - maxE) - Math.abs(ENERGY[b.e] - maxE) || a.m - b.m; });
-  return { list: any, note: 'energy' };
+  return { list: any, note: 'energy', exact: false };
 }
-function exactFitCount(){
+function fitCounts(){
   var maxE = ENERGY[sanitizeEnergy(state.energy)];
   var maxM = sanitizeMinutes(state.minutes);
-  return state.menu.filter(function(it){ return ENERGY[it.e] <= maxE && it.m <= maxM; }).length;
+  var fit = 0, exact = 0;
+  state.menu.forEach(function(it){
+    if (ENERGY[it.e] <= maxE && it.m <= maxM) {
+      fit++;
+      if (it.m === maxM) exact++;
+    }
+  });
+  return { fit: fit, exact: exact };
 }
 function restingRecently(item){
   return !!(item.lastSkipAt && (Date.now() - item.lastSkipAt) < 30 * 60000);
@@ -1646,9 +1723,9 @@ function markHelped(){
     id: uid(),
     menuId: item.id,
     text: item.t,
-    cat: item.cat,
-    energy: item.energy,
-    minutes: item.minutes,
+    cat: item.c,
+    energy: item.e,
+    minutes: item.m,
     ts: ts,
     sample: !!item.sample
   });
@@ -1705,18 +1782,21 @@ function renderSelector(){
     var en = $('#sumEnergy');
     en.className = 'sum-chip ' + state.energy;
     en.textContent = ENERGY_LABEL[state.energy] + ' energy';
-    $('#sumTime').textContent = state.minutes + ' min';
+    $('#sumTime').textContent = 'Up to ' + state.minutes + ' min';
   }
   var note = $('#selNote');
-  var exact = exactFitCount();
+  var maxM = sanitizeMinutes(state.minutes);
+  var counts = fitCounts();
   if (!state.menu.length) {
     note.textContent = 'Your menu is empty — tap Menu to add one small thing.';
-  } else if (exact === 0) {
-    note.textContent = 'Nothing in your menu fits that yet — the closest ones will show.';
-  } else if (exact === 1) {
-    note.textContent = '1 thing in your menu fits right now.';
+  } else if (counts.fit === 0) {
+    note.textContent = 'Up to ' + maxM + ' min · nothing fits yet, closest ones show.';
+  } else if (counts.exact === 0) {
+    note.textContent = 'Up to ' + maxM + ' min · no ' + maxM + '-min picks yet, shorter ones show.';
+  } else if (counts.exact === counts.fit) {
+    note.textContent = 'Up to ' + maxM + ' min · ' + counts.exact + (counts.exact === 1 ? ' pick takes ' : ' picks take ') + maxM + ' min.';
   } else {
-    note.textContent = exact + ' things in your menu fit right now.';
+    note.textContent = 'Up to ' + maxM + ' min · ' + counts.exact + ' take ' + maxM + ' min, ' + (counts.fit - counts.exact) + ' shorter fit too.';
   }
   $('#dateLine').textContent = dateLineText();
 }
@@ -1779,6 +1859,10 @@ function pickCardHTML(item){
   var idle = timer.phase === 'idle';
   var showFb = timer.phase === 'done' || ui.showFb;
   var helpedNote = item.helped ? '<span class="meta-pill">helped ' + item.helped + '×</span>' : '';
+  var maxM = sanitizeMinutes(state.minutes);
+  var fitNote = item.m < maxM
+    ? '<p class="pc-fit">Fits within your ' + maxM + ' min</p>'
+    : (item.m > maxM ? '<p class="pc-fit">A little longer than your ' + maxM + ' min</p>' : '');
   return '' +
     '<article class="pick-card ' + catClass(item.c) + '" id="pickCard">' +
       '<div class="pc-top">' +
@@ -1793,6 +1877,7 @@ function pickCardHTML(item){
         energyPill(item.e) +
         helpedNote +
       '</div>' +
+      fitNote +
       (idle
         ? '<div class="pc-actions">' +
             '<button type="button" class="btn primary" data-act="tm-start">' + ICON.play + 'Start ' + item.m + '-min timer</button>' +
@@ -2056,7 +2141,7 @@ function deleteItem(id){
   }]);
 }
 function clearSamples(){
-  var backup = { menu: state.menu.slice(), history: state.history.slice(), samples: state.samples, current: state.current };
+  var backup = { menu: state.menu.slice(), history: state.history.slice(), samples: state.samples, sampleVersion: state.sampleVersion, current: state.current };
   state.menu = state.menu.filter(function(it){ return !it.sample; });
   state.history = state.history.filter(function(h){ return !h.sample; });
   state.samples = false;
@@ -2073,6 +2158,7 @@ function clearSamples(){
       state.menu = backup.menu;
       state.history = backup.history;
       state.samples = backup.samples;
+      state.sampleVersion = backup.sampleVersion;
       state.current = backup.current;
       save();
       renderMenu();
@@ -2088,6 +2174,7 @@ function applySampleSet(){
   state.menu = fresh.menu.concat(keepMenu);
   state.history = sanitizeHistory(fresh.history.concat(keepHistory));
   state.samples = true;
+  state.sampleVersion = SAMPLE_VERSION;
   state.current = null;
   resetTimer();
   save();
@@ -2325,7 +2412,7 @@ function buildImport(raw){
 function applyImport(){
   if (!ui.importPending) return;
   resetTimer();
-  state = ui.importPending;
+  state = migrateSamples(ui.importPending);
   ui.importPending = null;
   ui.after = null;
   ui.afterText = '';
@@ -2490,6 +2577,7 @@ document.addEventListener('click', function(e){
       state.minutes = sanitizeMinutes(el.getAttribute('data-minutes'));
       save();
       renderSelector();
+      renderPick();
       break;
     case 'pick':
       doPick(false);
